@@ -1,0 +1,54 @@
+<Window x:Class="WpfApp3.AddWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        Title="Добавление нового товара" Height="550" Width="450" 
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Margin="0,0,0,15">
+            <StackPanel>
+
+                <TextBlock Text="Артикул:" Margin="0,5,0,2" FontWeight="Bold"/>
+                <TextBox x:Name="TxtArticle" MaxLength="255" Padding="3"/>
+
+                <TextBlock Text="Наименование товара:" Margin="0,10,0,2" FontWeight="Bold"/>
+                <ComboBox x:Name="CboTovar" Padding="3" DisplayMemberPath="name" SelectedValuePath="id"/>
+
+                <TextBlock Text="Цена:" Margin="0,10,0,2" FontWeight="Bold"/>
+                <TextBox x:Name="TxtPrice" Padding="3"/>
+
+                <TextBlock Text="Производитель:" Margin="0,10,0,2" FontWeight="Bold"/>
+                <ComboBox x:Name="CboPostav" Padding="3" DisplayMemberPath="name"  SelectedValuePath="id"/>
+
+                <TextBlock Text="Поставщик:" Margin="0,10,0,2" FontWeight="Bold"/>
+                <ComboBox x:Name="CboSupplier" Padding="3" DisplayMemberPath="name"  SelectedValuePath="id"/>
+
+                <TextBlock Text="Категория:" Margin="0,10,0,2" FontWeight="Bold"/>
+                <ComboBox x:Name="CboCategory" Padding="3" DisplayMemberPath="name"  SelectedValuePath="id"/>
+
+                <TextBlock Text="Скидка (%):" Margin="0,10,0,2" FontWeight="Bold"/>
+                <TextBox x:Name="TxtDiscount" Padding="3"/>
+
+                <TextBlock Text="Количество:" Margin="0,10,0,2" FontWeight="Bold"/>
+                <TextBox x:Name="TxtQuantity" Padding="3"/>
+
+                <TextBlock Text="Описание:" Margin="0,10,0,2" FontWeight="Bold"/>
+                <TextBox x:Name="TxtDescription" Height="60" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" MaxLength="255"/>
+
+                <TextBlock Text="Изображение:" Margin="0,10,0,2" FontWeight="Bold"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="BtnSave" Content="Сохранить" Width="100" Height="30" Margin="0,0,10,0" Click="BtnSave_Click"/>
+            <Button x:Name="BtnCancel" Content="Отмена" Width="100" Height="30" Click="BtnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

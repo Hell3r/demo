@@ -1,0 +1,99 @@
+using Npgsql;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Text;
+
+namespace WpfApp3
+{
+    public class Database
+    {
+        private static string connString = "Host=localhost;Username=postgres;Password=admin;Database=demo";
+
+        public static DataTable ExecuteQuery(string sql, params NpgsqlParameter[] parameters)
+        {
+            using (var conn = new NpgsqlConnection(connString))
+            {
+                conn.Open();
+                using (var cmd = new NpgsqlCommand(sql, conn))
+                {
+                    if (parameters != null)
+                    {
+                        cmd.Parameters.AddRange(parameters);
+
+
+                    }
+                    var dt = new DataTable();
+                    using (var reader = cmd.ExecuteReader())
+                    {
+                        dt.Load(reader);
+                        return dt;
+                    }
+
+
+                }
+
+
+            }
+        }
+
+
+        public static int ExecuteNonQuery(string sql, params NpgsqlParameter[] parameters)
+        {
+            using (var conn = new NpgsqlConnection(connString))
+            {
+                conn.Open();
+                using (var cmd = new NpgsqlCommand(sql, conn))
+                {
+                    if (parameters != null)
+                    {
+                        cmd.Parameters.AddRange(parameters);
+                    }
+                    return cmd.ExecuteNonQuery();
+                }
+            }
+        }
+
+
+
+    }
+}
+
+/*
+ * public async void AsyncLoadData()
+        {
+            string sql = "select tov_name.name as tovar_name, tovar.price as price, postav.name as supplier, supplier.name as manufacturer, category.name as category_name, tovar.description, tovar.discount, tovar.quantity, tovar.image_url as image_path from tovar JOIN category ON category.id = tovar.category_id JOIN postav ON postav.id = tovar.postav_id JOIN supplier ON supplier.id = tovar.supplier_id JOIN tov_name ON tov_name.id = tovar.tov_name_id;";
+            System.Data.DataTable dt = Database.ExecuteQuery(sql);
+
+            LboxProducts.ItemsSource = dt.DefaultView;
+        }
+*/
+
+
+
+/*
+ *  MessageBoxResult result = MessageBox.Show(
+                "Вы уверены, что хотите добавить этот товар?",
+                "Подтверждение добавления",
+                MessageBoxButton.YesNo
+            );
+            if (result == MessageBoxResult.Yes)
+            {
+                string article = TxtArticle.Text;
+                int tov_name_id = Convert.ToInt32(CboTovar.SelectedValue);
+                int price = Convert.ToInt32(TxtPrice.Text);
+
+                string sql = "INSERT INTO tovar (article, tov_name_id, price, postav_id, supplier_id, category_id, discount, quantity, description) VALUES (@article, @tov_name_id, @price, @postav_id, @supplier_id, @category_id, @discount, @quantity, @description)";
+
+                Database.ExecuteNonQuery(sql,
+                    new Npgsql.NpgsqlParameter("@article", article),
+                    new Npgsql.NpgsqlParameter("@tov_name_id", tov_name_id),
+                    new Npgsql.NpgsqlParameter("@price", price)
+                );
+                MessageBox.Show("Действие выполнено!", "Успех");
+            }
+            else
+            {
+                this.Close();
+            }
+*/
